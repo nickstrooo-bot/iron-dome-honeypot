@@ -1,0 +1,20 @@
+# Iron Dome v2 — log rotation.
+# Install:  sudo cp deploy/logrotate.iron-dome /etc/logrotate.d/iron-dome
+# Adjust the path if you installed somewhere other than /opt/iron-dome.
+# A honeypot on the open internet can be flooded with probes; rotation
+# is what stops the flood from filling the disk and blinding you.
+# copytruncate is used so rotation needs no cooperation from the
+# running server (no signal, no restart): the file is copied, then
+# truncated in place, and the server's next append lands in the
+# fresh file.
+
+/opt/iron-dome/v2/logs/*.log /opt/iron-dome/v2/logs/*.jsonl {
+    daily
+    rotate 14
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    maxsize 50M
+}

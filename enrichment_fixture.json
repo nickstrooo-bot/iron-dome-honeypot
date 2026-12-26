@@ -1,0 +1,51 @@
+{
+ "_about": "FIXTURE DATA FOR TESTS ONLY. Every address here is from the RFC 5737 documentation ranges (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24) which are reserved for examples and can never belong to a real person or company. ASNs are from the RFC 5398 documentation range. Organisations, cities and abuse contacts are invented and use .example domains. This file exists so the Ledger's enrichment code can be tested end to end without any real GeoIP database and without any network call. In a real deployment the operator points config 'ledger.enrichment_db' at a real GeoIP/ASN database file (JSON in this shape, or a MaxMind-style CSV); every value the Ledger prints is labelled with the source it came from, so fixture values can never be mistaken for real ones.",
+ "_fixture": true,
+ "entries": {
+  "192.0.2.200": {
+   "abuse_contact": "abuse@fixture-archive.example",
+   "asn": "AS64504",
+   "city": "San Francisco",
+   "country": "United States",
+   "ip_class": "archive",
+   "org": "Fixture Web Archive",
+   "region": "California"
+  },
+  "192.0.2.55": {
+   "abuse_contact": "abuse@doc-broadband.example",
+   "asn": "AS64502",
+   "city": "Ashburn",
+   "country": "United States",
+   "ip_class": "residential",
+   "org": "Documentation Broadband Inc",
+   "region": "Virginia"
+  },
+  "198.51.100.23": {
+   "abuse_contact": "abuse@example-vps.example",
+   "asn": "AS64501",
+   "city": "Amsterdam",
+   "country": "Netherlands",
+   "ip_class": "hosting",
+   "org": "Example VPS Networks",
+   "region": "North Holland"
+  },
+  "203.0.113.10": {
+   "abuse_contact": "abuse@fixture-hosting.example",
+   "asn": "AS64500",
+   "city": "Leeds",
+   "country": "United Kingdom",
+   "ip_class": "hosting",
+   "org": "Fixture Hosting Ltd",
+   "region": "England"
+  },
+  "203.0.113.99": {
+   "abuse_contact": "abuse@fixture-cloud.example",
+   "asn": "AS64503",
+   "city": "Frankfurt",
+   "country": "Germany",
+   "ip_class": "vpn",
+   "org": "Fixture Cloud GmbH",
+   "region": "Hesse"
+  }
+ }
+}

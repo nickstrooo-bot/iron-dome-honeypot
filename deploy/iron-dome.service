@@ -1,0 +1,43 @@
+# Iron Dome v2 — systemd unit.
+#
+# Install (see DEPLOY.md for the full checklist):
+#   sudo cp deploy/iron-dome.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now iron-dome
+#
+# The sandboxing below matters: the decoy is a thing you INVITE
+# attackers to touch, so the process that serves it gets the fewest
+# privileges possible — its own user, no new privileges, a read-only
+# system, and write access only to its own data/ and logs/ folders.
+# If the decoy is ever popped, the attacker lands in an empty box.
+
+[Unit]
+Description=Iron Dome v2 — passive defensive honeypot
+After=network.target
+Wants=network.target
+
+[Service]
+Type=simple
+User=irondome
+Group=irondome
+WorkingDirectory=/opt/iron-dome/v2
+ExecStart=/usr/bin/python3 /opt/iron-dome/v2/iron_dome.py
+Environment=IRON_DOME_CONFIG=/opt/iron-dome/v2/config.json
+Restart=on-failure
+RestartSec=5
+
+# --- sandboxing ---
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/iron-dome/v2/data /opt/iron-dome/v2/logs
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# Runtime state — never commit the dome's memory or its logs.
+# (Logs contain visitor IPs and attacker-submitted data.)
+data/
+logs/
+report.txt
+__pycache__/
+*.pyc
