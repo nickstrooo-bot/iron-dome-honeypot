@@ -29,7 +29,7 @@ run it, audit it, and improve it.
 
 Iron Dome is designed the way scam-baiters like Kitboga build their
 mazes (his fake Bitcoin-ATM redemption maze held ~500 scammers for a
-combined ~3,953 hours — see [../RESEARCH.md](../RESEARCH.md)):
+combined ~3,953 hours — see [RESEARCH.md](RESEARCH.md)):
 
 - **Almost-success beats a locked door.** A flat "access denied" ends
   the visit in seconds — but so does a login that accepts *everything*,
@@ -177,6 +177,14 @@ SAFETY.md      pre-flight safety checklist — the legal rails
 MISSION.md     why this exists
 deploy/        systemd unit (sandboxed) + logrotate config
 ```
+
+## The other dome
+
+Iron Dome's sibling is
+[Home Dome](https://github.com/nickstrooo-bot/home-dome): the same
+doctrine — passive, plain-language, nothing leaves unchosen — moved
+indoors, as a free DNS guardian for the home that explains itself in
+words a person can read aloud. One doctrine, two domes.
 
 ## License
 

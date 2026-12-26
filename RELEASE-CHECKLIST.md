@@ -13,7 +13,7 @@ has been published, pushed, or deployed.
 - [x] MISSION.md (why this exists).
 - [x] MIT LICENSE.
 - [x] SAFETY.md + DEPLOY.md (rails + step-by-step, incl. isolation).
-- [x] RESEARCH.md (in the parent folder) — the sourced evidence base.
+- [x] RESEARCH.md — the sourced evidence base (shipped in this repo).
 - [x] Self-test passes 64/64 (55 after the two-reviewer tightening
       pass, 25 Dec 2026; +9 for the agent-shaped canaries and the
       projects page in the hardening pass), including restart
